@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mavora | Shayari</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#120d13;
+    color:#fff;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(18,13,19,.90);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-family:'Great Vibes',cursive;
+    font-size:42px;
+    color:#e7a8b7;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:#eee;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#e7a8b7;
+}
+
+.menu{
+    display:none;
+    font-size:27px;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    padding:150px 7% 80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#8d3e62;
+    filter:blur(150px);
+    opacity:.25;
+    border-radius:50%;
+    top:5%;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.hero-content{
+    max-width:850px;
+    position:relative;
+    z-index:2;
+}
+
+.mini-title{
+    color:#e7a8b7;
+    letter-spacing:5px;
+    font-size:12px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(50px,8vw,90px);
+    line-height:1.05;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:#e7a8b7;
+    font-style:italic;
+}
+
+.hero p{
+    color:#c9bfc5;
+    max-width:650px;
+    margin:auto;
+    line-height:1.9;
+    font-size:16px;
+}
+
+.hero-btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:14px 30px;
+    border-radius:30px;
+    background:#a65d78;
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-4px);
+    background:#c27491;
+}
+
+/* ================= SECTION ================= */
+
+section{
+    padding:90px 7%;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-heading h2{
+    font-family:'Playfair Display',serif;
+    font-size:48px;
+    margin-top:8px;
+}
+
+.section-heading p{
+    color:#aaa0a6;
+    margin-top:10px;
+}
+
+/* ================= CATEGORIES ================= */
+
+.categories{
+    background:#181118;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.category{
+    padding:35px 20px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    background:#211820;
+    cursor:pointer;
+    transition:.35s;
+}
+
+.category:hover{
+    transform:translateY(-8px);
+    border-color:#b86c87;
+}
+
+.category .icon{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.category h3{
+    font-family:'Playfair Display',serif;
+    font-size:22px;
+}
+
+/* ================= SEARCH ================= */
+
+.search-area{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.search-box{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    background:#211820;
+    border:1px solid #4b3541;
+    border-radius:35px;
+    padding:5px;
+}
+
+.search-box input{
+    flex:1;
+    background:transparent;
+    border:0;
+    outline:0;
+    color:white;
+    padding:14px 20px;
+     font-family:Poppins;
+}
+
+.search-box button{
+    border:0;
+    background:#a65d78;
+    color:white;
+    border-radius:30px;
+    padding:0 25px;
+    cursor:pointer;
+}
+
+/* ================= SHAYARI CARDS ================= */
+
+.shayari-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+.shayari-card{
+    background:linear-gradient(145deg,#211820,#171118);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:30px;
+    position:relative;
+    transition:.35s;
+}
+
+.shayari-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+
+.quote{
+    font-family:'Playfair Display',serif;
+     font-size:21px;
+    line-height:1.9;
+    color:#f1e8ec;
+    margin-bottom:25px;
+}
+
+.category-name{
+    display:inline-block;
+    color:#e5a7b7;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:15px;
+}
+
+.card-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.card-buttons button{
+    flex:1;
+    border:1px solid #533b47;
+    background:transparent;
+    color:#ddd;
+    padding:10px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card-buttons button:hover{
+    background:#a65d78;
+    border-color:#a65d78;
+}
+
+.like.active{
+    color:#ff8fab;
+}
+
+/* ================= FEATURE ================= */
+
+.feature{
+    background:#20151d;
+    text-align:center;
+}
+
+.feature-box{
+    max-width:850px;
+    margin:auto;
+    padding:60px 30px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:25px;
+    background:#171017;
+}
+
+.feature-box .big-quote{
+    font-size:50px;
+    color:#a65d78;
+}
+
+.feature-box p{
+    font-family:'Playfair Display',serif;
+    font-size:28px;
+    line-height:1.7;
+    margin:15px 0;
+}
+/* ================= FOOTER ================= */
+
+footer{
+    background:#0c080d;
+    padding:65px 7% 25px;
+}
+
+.footer-content{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:50px;
+}
+
+footer h2{ font-family:'Great Vibes',cursive;
+    font-size:45px;
+    color:#e7a8b7;
+}
+
+footer h3{
+    margin-bottom:15px;
+    font-size:15px;
+}
+
+footer p,
+footer a{
+    color:#aaa0a6;
+    font-size:13px;
+    line-height:2;
+    text-decoration:none;
+}
+
+footer a:hover{
+    color:#e7a8b7;
+}
+
+.copyright{
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.08);
+    margin-top:45px;
+    padding-top:20px;
+    color:#756b71;
+    font-size:12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .category-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .shayari-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px){
+
+    nav ul{
+        display:none;
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        background:#120d13;
+        flex-direction:column;
+        text-align:center;
+        padding:25px;
+    }
+
+    nav ul.show{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        padding-top:130px;
+    }
+
+    .hero h1{
+        font-size:52px;
+    }
+
+     .category-grid,
+    .shayari-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-heading h2{
+        font-size:38px;
+    }
+
+    .feature-box p{
+        font-size:22px;
+    }
+
+    .footer-content{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+}
+</style>
+</head>
+<body>
+    <!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">Mavora</div>
+
+    <div class="menu" onclick="openMenu()">☰</div>
+
+    <ul id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#shayari">Shayari</a></li>
+        <li><a href="#about">About</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="mini-title">
+            Words From The Heart
+        </div>
+
+        <h1>
+            Feel the words,<br>
+            <span>live the shayari.</span>
+        </h1>
+
+        <p>
+            Dil ki baaton ko khoobsurat alfaazon mein mehsoos kijiye.
+            Mavora par har jazbaat ke liye ek shayari hai.
+        </p>
+
+        <a href="#shayari" class="hero-btn">
+            Read Shayari
+        </a>
+
+    </div>
+
+</section><!-- ================= CATEGORIES ================= -->
+
+<section class="categories" id="categories">
+
+    <div class="section-heading">
+
+        <div class="mini-title">Explore</div>
+
+        <h2>Shayari Categories</h2>
+
+        <p>Apne mood ke hisaab se shayari choose karein.</p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        <div class="category" onclick="filterShayari('Love')">
+            <div class="icon">♡</div>
+            <h3>Love Shayari</h3>
+        </div>
+
+        <div class="category" onclick="filterShayari('Sad')">
+            <div class="icon">☾</div>
+            <h3>Sad Shayari</h3>
+        </div>
+
+        <div class="category" onclick="filterShayari('Life')">
+            <div class="icon">✦</div>
+            <h3>Life Shayari</h3>
+        </div>
+
+        <div class="category" onclick="filterShayari('Motivation')">
+            <div class="icon">♛</div>
+            <h3>Motivation</h3>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SHAYARI ================= -->
+
+<section id="shayari">
+
+    <div class="section-heading">
+
+        <div class="mini-title">Mavora Collection</div>
+
+        <h2>Beautiful Shayari</h2>
+
+        <p>Jo dil kahe, woh alfaaz yahan milenge.</p>
+
+    </div>
+
+
+    <div class="search-area">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search shayari..."
+                onkeyup="searchShayari()"
+            >
+
+            <button onclick="searchShayari()">
+                Search
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="shayari-grid" id="shayariContainer">
+
+
+        <!-- LOVE -->
+
+        <div class="shayari-card" data-category="Love">
+
+            <div class="category-name">Love</div>
+
+            <div class="quote">
+        "Roshni chand se hoti hai<br>
+            sitro se nhai<br>
+            Mohabbat ek se hoti<br>
+            hai hajaro se nhai" 🕊️🤍
+                </div>
+                <div class="card-buttons">
+                <button onclick="copyText(this)">Copy</button>
+                <button class="like" onclick="likeShayari(this)">♡ Like</button>
+            </div>
+
+        </div>
+
+
+        <div class="shayari-card" data-category="Love">
+
+            <div class="category-name">Love</div>
+
+            <div class="quote">
+                Tujhe dekhane ko ye dil<br>
+                tarsata hai. Ek tere hi intzar<br>
+                me ye dil tadapta hai...<br>
+                kaise samjhau apne is nadan<br>
+                dil ko jo mera hokar bhi sirf<br>
+                tere liye dhadakta hai...!!❤️
+            </div>
+
+            <div class="card-buttons">
+                <button onclick="copyText(this)">Copy</button>
+                <button class="like" onclick="likeShayari(this)">♡ Like</button>
+            </div>
+
+        </div>
+
+
+        <!-- SAD -->
+
+        <div class="shayari-card" data-category="Sad">
+
+            <div class="category-name">Sad</div>
+
+            <div class="quote">
+                Har dil ka ek raaz hota hai.<br>
+                Har baat ka alag andaaz hota <br>
+                hai,❤️‍🩹<br>
+                jab tak na mile bewafai ki<br>
+                thokar<br>
+                Har kisi ko apni pasand par naaz<br>
+                hota hai💔
+            </div>
+
+            <div class="card-buttons">
+                <button onclick="copyText(this)">Copy</button>
+                <button class="like" onclick="likeShayari(this)">♡ Like</button>
+            </div>
+
+        </div>
+
+
+        <div class="shayari-card" data-category="Sad">
+
+            <div class="category-name">Love</div>
+
+            <div class="quote">
+               Mohabbat ka koi<br>
+               irada to nahi tha mera,<br>
+               par tujhe dekha to<br>
+               niyat badal gayi,<br>
+               na jaane kon si kashish<br>
+               thi teri baato me,<br>
+               ki tujhse baat karte karte<br>
+               meri duniya badal gayi...😟💯 
+               
+            </div>
+
+            <div class="card-buttons">
+                <button onclick="copyText(this)">Copy</button>
+                <button class="like" onclick="likeShayari(this)">♡ Like</button>
+            </div>
+
+        </div>
+
+
+        <!-- LIFE -->
+
+        <div class="shayari-card" data-category="Life">
+
+            <div class="category-name">Life</div>
+
+            <div class="quote">
+                “Zindagi har mod par kuch sikhati hai,<br>
+                jo samajh jaaye, wahi aage badh jaata hai.”
+            </div>
+
+            <div class="card-buttons">
+                <button onclick="copyText(this)">Copy</button>
+                <button class="like" onclick="likeShayari(this)">♡ Like</button>
+            </div>
+
+        </div>
+
+
+        <div class="shayari-card" data-category="Life">
+
+            <div class="category-name">one-sided Love</div>
+
+            <div class="quote">
+               Wo naseeb kisi aur ka tha Pasand<br>
+                      hum kar baithe,<br>
+                Dil toh humara tha magar Unke naam<br>
+                 kr baithe Wo khush tha kisi aur ke<br>
+                             saath,<br>
+            Magar hum unke liye apni khushiyan<br>
+                 tabah kar baithe...🤍🌸                   
+            </div>
+
+            <div class="card-buttons">
+                <button onclick="copyText(this)">Copy</button>
+                <button class="like" onclick="likeShayari(this)">♡ Like</button>
+            </div>
+
+        </div>
+
+
+        <!-- MOTIVATION -->
+
+        <div class="shayari-card" data-category="Motivation">
+
+            <div class="category-name">Motivation</div>
+
+            <div class="quote">
+                “Raaste mushkil zaroor ho sakte hain,<br>
+                lekin hausla ho toh manzil door nahi.”
+            </div>
+
+            <div class="card-buttons">
+                <button onclick="copyText(this)">Copy</button>
+                <button class="like" onclick="likeShayari(this)">♡ Like</button>
+            </div>
+
+        </div>
+
+
+        <div class="shayari-card" data-category="Motivation">
+
+            <div class="category-name">Motivation</div>
+
+            <div class="quote">
+                “Khud par yakeen rakhna seekho,<br>
+                ek din duniya bhi tum par yakeen karegi.”
+            </div>
+             <div class="card-buttons">
+                <button onclick="copyText(this)">Copy</button>
+                <button class="like" onclick="likeShayari(this)">♡ Like</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURE ================= -->
+
+<section class="feature" id="about">
+
+    <div class="feature-box">
+        <div class="big-quote">“</div>
+
+        <p>
+            Har ehsaas ko alfaaz ki zarurat nahi hoti,
+            kuch jazbaat khamoshi mein bhi khoobsurat hote hain.
+        </p>
+
+        <div class="big-quote">”</div>
+
+        <div class="mini-title">
+            — Mavora
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h2>Mavora</h2>
+
+            <p>
+                Dil se nikle alfaaz,
+                dil tak pahunchne ke liye.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Explore</h3>
+
+            <p>
+                <a href="#home">Home</a>
+            </p>
+
+            <p>
+                <a href="#categories">Categories</a>
+            </p>
+
+            <p>
+                <a href="#shayari">Shayari</a>
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Categories</h3>
+
+            <p>Love Shayari</p>
+            <p>Sad Shayari</p>
+            <p>Life Shayari</p>
+            <p>Motivation</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 Mavora. All rights reserved.
+        <br><br>
+        Made with ♡ by Purva
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* MOBILE MENU */
+
+function openMenu(){
+
+    document
+    .getElementById("navMenu")
+    .classList.toggle("show");
+
+}
+
+
+/* COPY SHAYARI */
+
+function copyText(button){
+
+    const card = button.closest(".shayari-card");
+
+    const text =
+    card.querySelector(".quote").innerText;
+
+    navigator.clipboard.writeText(text);
+
+    const oldText = button.innerText;
+
+    button.innerText = "Copied ✓";
+
+    setTimeout(function(){
+
+        button.innerText = oldText;
+
+    },1500);
+
+}
+
+
+/* LIKE */
+
+function likeShayari(button){
+
+    button.classList.toggle("active");
+
+    if(button.classList.contains("active")){
+
+        button.innerText = "♥️ Liked";
+
+    }else{
+
+        button.innerText = "♡ Like";
+
+    }
+
+}
+
+
+/* CATEGORY FILTER */
+
+function filterShayari(category){
+
+    const cards =  document.querySelectorAll(".shayari-card");
+
+    cards.forEach(function(card){
+
+        if(card.dataset.category === category){
+
+            card.style.display = "block";
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    document
+    .getElementById("shayari")
+    .scrollIntoView();
+
+}
+
+
+/* SEARCH */
+
+function searchShayari(){
+
+    const search =
+    document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+    const cards =
+    document.querySelectorAll(".shayari-card");
+
+    cards.forEach(function(card){
+
+        const text =
+        card.innerText.toLowerCase();
+
+        if(text.includes(search)){
+
+            card.style.display = "block";
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+    
+    
